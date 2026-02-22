@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Luxury Palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --accent-deep: #0d3b31;
+  /* Emerald */
+  --accent-light: #164e63;
+  /* Subtle Blue-ish */
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --glass: rgba(255, 255, 255, 0.85);
+  --border: rgba(226, 232, 240, 0.8);
+
+  /* Spacing & Transitions */
+  --section-padding: 6rem 5%;
+  --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 4rem 5%;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+section {
+  padding: var(--section-padding);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- Navigation --- */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 1rem 5%;
+  transition: var(--transition-smooth);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: 'Outfit';
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  font-family: 'Outfit';
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+  color: var(--accent-deep);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--accent-deep);
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+    /* We'll use a mobile overlay */
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .nav-btn-desktop {
+    display: none;
+  }
+}
+
+/* --- Hero --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, #f8fafc 0%, #ffffff 100%);
+  padding-top: 140px;
+  /* Increased from 80px to give more breathing room */
+}
+
+.hero-content {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero p {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+}
+
+.hero-image-placeholder {
+  margin-top: 4rem;
+  width: 100%;
+  height: clamp(250px, 40vh, 500px);
+  background: rgba(13, 59, 49, 0.03);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--border);
+}
+
+/* --- Sections Common --- */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-tag {
+  color: var(--accent-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+/* --- Grid Layouts --- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.grid-specialties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .grid-2 .image-box {
+    height: 350px;
+    order: -1;
+  }
+}
+
+/* --- Cards --- */
+.card-premium {
+  background: white;
+  padding: 3rem 2rem;
+  border-radius: 30px;
+  transition: var(--transition-smooth);
+  border: 1px solid var(--border);
+}
+
+.card-premium:hover {
+  border-color: var(--accent-deep);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-premium);
+}
+
+/* --- Patient Journey --- */
+.journey-container {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  gap: 2rem;
+}
+
+.journey-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: var(--accent-deep);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-weight: 700;
+}
+
+.journey-line {
+  position: absolute;
+  top: 25px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: var(--border);
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .journey-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .journey-line {
+    display: none;
+  }
+
+  .journey-step {
+    display: flex;
+    text-align: left;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .step-number {
+    margin: 0;
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* --- Mobile Menu Overlay --- */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: 2000;
+  transform: translateX(100%);
+  transition: var(--transition-smooth);
+}
+
+.mobile-overlay.active {
+  transform: translateX(0);
+}
+
+.mobile-overlay a {
+  font-family: 'Outfit';
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--accent-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* --- Base Utility Classes --- */
+.glass-effect {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.grad-text {
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+  background: var(--accent-deep);
+  color: white;
+  padding: 0.8rem 2rem;
+  /* Reduced from 1rem 2.5rem */
+  font-size: 0.95rem;
+  /* Slightly smaller for elegance */
+  border-radius: 100px;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  display: inline-block;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  border-color: var(--accent-deep);
+  color: var(--accent-deep);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-premium);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 0.8rem 2rem;
+  /* Reduced to match btn-primary */
+  font-size: 0.95rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  transition: var(--transition-smooth);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-deep);
+  color: var(--accent-deep);
+}
+
+/* WhatsApp Button */
+.whatsapp-fixed {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #25d366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+  z-index: 999;
+  transition: var(--transition-smooth);
+  color: white;
+  text-decoration: none;
+}
+
+.whatsapp-fixed:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 480px) {
+  .whatsapp-fixed {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.bg-pattern {
+  background-image: radial-gradient(var(--border) 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+}
+
+/* Animations */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: reveal 1s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-deep);
+  border-radius: 10px;
+}
